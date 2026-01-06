@@ -2,28 +2,44 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Все имена Ксюши</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#6b5fff">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-magic"></i> ВСЕ ВАРИАНТЫ ИМЕНИ КСЕНИИ <i class="fas fa-magic"></i></h1>
-            <nav>
-                <a href="index.html" class="nav-link"><i class="fas fa-heart"></i> Комплименты</a>
-                <a href="name-variations.html" class="nav-link active"><i class="fas fa-sparkles"></i> Имя Ксюши</a>
-            </nav>
+            <div class="header-content">
+                <h1><i class="fas fa-magic"></i> ИМЯ КСЕНИИ <i class="fas fa-magic"></i></h1>
+                <nav class="mobile-nav">
+                    <button class="mobile-menu-btn" aria-label="Открыть меню">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="nav-links">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-heart"></i> 
+                            <span class="nav-text">Комплименты</span>
+                        </a>
+                        <a href="name-variations.html" class="nav-link active">
+                            <i class="fas fa-sparkles"></i> 
+                            <span class="nav-text">Имя Ксюши</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
         </header>
 
         <main>
             <div class="hero">
-                <h2>Одно имя — миллион оттенков <span class="highlight">красоты</span></h2>
-                <p>Каждое из этих имен звучит как маленькое признание в уникальности той, к кому обращено. ✨</p>
+                <div class="hero-content">
+                    <h2>Одно имя — миллион оттенков <span class="highlight">красоты</span></h2>
+                    <p>Каждое из этих имен звучит как маленькое признание в уникальности той, к кому обращено. ✨</p>
+                </div>
             </div>
 
             <div class="name-list">
@@ -78,38 +94,77 @@
                 <div class="bubble">
                     <p>Неважно, какое имя использовать — суть остаётся неизменной: это имя самой крутой девушки на свете! 🌍✨</p>
                 </div>
-                <a href="index.html" class="back-button">Вернуться к комплиментам <i class="fas fa-arrow-right"></i></a>
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Вернуться к комплиментам
+                </a>
             </div>
         </main>
 
         <footer>
-            <p>Любое произношение этого имени звучит как комплимент. © 2026</p>
+            <p>Любое произношение этого имени звучит как комплимент. © <span id="current-year-2">2024</span></p>
         </footer>
     </div>
 
-    <script>
-        // Легкая анимация для вариантов имени
-        document.addEventListener('DOMContentLoaded', function() {
-            const names = document.querySelectorAll('.name-variant');
-            names.forEach((name, index) => {
-                name.style.opacity = '0';
-                setTimeout(() => {
-                    name.style.transition = 'opacity 0.8s ease, color 0.3s ease';
-                    name.style.opacity = '1';
-                }, 300 + index * 50);
-            });
+    <button class="back-to-top" aria-label="Наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
-            // Смена цвета при наведении на варианты имени
-            names.forEach(name => {
-                name.addEventListener('mouseenter', function() {
-                    const colors = ['#ff6b8b', '#6b5fff', '#2ecc71', '#f1c40f', '#9b59b6'];
-                    this.style.color = colors[Math.floor(Math.random() * colors.length)];
-                });
-                name.addEventListener('mouseleave', function() {
-                    this.style.color = '#ff6b8b';
-                });
+    <script>
+        // Текущий год
+        document.getElementById('current-year-2').textContent = new Date().getFullYear();
+        
+        // Мобильное меню
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('show');
+            document.body.classList.toggle('menu-open');
+        });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('show');
+                    document.body.classList.remove('menu-open');
+                }
             });
         });
+        
+        // Кнопка "Наверх"
+        const backToTopBtn = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Анимация для вариантов имени
+        const names = document.querySelectorAll('.name-variant');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            names.forEach(name => observer.observe(name));
+        } else {
+            names.forEach((name, index) => {
+                setTimeout(() => {
+                    name.classList.add('animated');
+                }, index * 50);
+            });
+        }
     </script>
 </body>
 </html>

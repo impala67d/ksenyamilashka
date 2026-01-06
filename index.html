@@ -2,28 +2,44 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ксюша — это вау!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Ксения — самая крутая!</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#ff6b8b">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-star"></i> КСЕНИЯ — ЭТО ПРОСТО ВАУ! <i class="fas fa-star"></i></h1>
-            <nav>
-                <a href="index.html" class="nav-link active"><i class="fas fa-heart"></i> Комплименты</a>
-                <a href="name-variations.html" class="nav-link"><i class="fas fa-sparkles"></i> Имя Ксюши</a>
-            </nav>
+            <div class="header-content">
+                <h1><i class="fas fa-star"></i> КСЕНИЯ — ЭТО ВАУ! <i class="fas fa-star"></i></h1>
+                <nav class="mobile-nav">
+                    <button class="mobile-menu-btn" aria-label="Открыть меню">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="nav-links">
+                        <a href="index.html" class="nav-link active">
+                            <i class="fas fa-heart"></i> 
+                            <span class="nav-text">Комплименты</span>
+                        </a>
+                        <a href="name-variations.html" class="nav-link">
+                            <i class="fas fa-sparkles"></i> 
+                            <span class="nav-text">Имя Ксюши</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
         </header>
 
         <main>
             <div class="hero">
-                <h2>Она буквально <span class="highlight">мечта</span></h2>
-                <p>Этот сайт создан, чтобы зафиксировать в цифровом пространстве простую истину: Ксения — самая крутая! ✨</p>
+                <div class="hero-content">
+                    <h2>Она буквально <span class="highlight">мечта</span></h2>
+                    <p>Этот сайт создан, чтобы зафиксировать в цифровом пространстве простую истину: Ксения — самая крутая! ✨</p>
+                </div>
             </div>
 
             <div class="compliments-grid">
@@ -81,29 +97,70 @@
         </main>
 
         <footer>
-            <p>Сайт создан с бесконечным восхищением. Ксюша, ты лучшая! © 2026</p>
+            <p>Сайт создан с бесконечным восхищением. Ксюша, ты лучшая! © <span id="current-year">2024</span></p>
         </footer>
     </div>
 
-    <script>
-        // Легкая анимация для карточек при прокрутке
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.compliment-card');
-            cards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-            });
+    <button class="back-to-top" aria-label="Наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
 
-            setTimeout(() => {
-                cards.forEach((card, index) => {
-                    setTimeout(() => {
-                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, index * 100);
-                });
-            }, 300);
+    <script>
+        // Текущий год
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Мобильное меню
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('show');
+            document.body.classList.toggle('menu-open');
         });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('show');
+                    document.body.classList.remove('menu-open');
+                }
+            });
+        });
+        
+        // Кнопка "Наверх"
+        const backToTopBtn = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Адаптивная анимация карточек
+        const cards = document.querySelectorAll('.compliment-card');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => observer.observe(card));
+        } else {
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('animated');
+                }, index * 100);
+            });
+        }
     </script>
 </body>
 </html>

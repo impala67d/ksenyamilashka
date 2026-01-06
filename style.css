@@ -1,65 +1,125 @@
-* {
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
     color: #333;
+    line-height: 1.5;
     min-height: 100vh;
-    padding: 20px;
-    line-height: 1.6;
+    padding: 15px;
+    overflow-x: hidden;
 }
 
+/* Безопасные отступы для iOS */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+        padding-top: max(15px, env(safe-area-inset-top));
+        padding-bottom: max(15px, env(safe-area-inset-bottom));
+    }
+}
+
+/* ===== КОНТЕЙНЕР ===== */
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    background-color: rgba(255, 255, 255, 0.95);
-    border-radius: 25px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     overflow: hidden;
-    padding: 30px;
+    padding: clamp(15px, 4vw, 30px);
 }
 
-header {
+/* ===== ШАПКА ===== */
+.header-content {
     text-align: center;
-    margin-bottom: 40px;
-    padding-bottom: 20px;
+    margin-bottom: clamp(20px, 5vw, 40px);
+    padding-bottom: clamp(15px, 3vw, 20px);
     border-bottom: 3px dashed #ff6b8b;
 }
 
 header h1 {
     font-family: 'Pacifico', cursive;
     color: #ff6b8b;
-    font-size: 2.8rem;
-    margin-bottom: 20px;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    margin-bottom: clamp(15px, 4vw, 20px);
+    line-height: 1.3;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
-nav {
+/* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+.mobile-nav {
+    position: relative;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: #ff6b8b;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin: 0 auto 15px;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+}
+
+.mobile-menu-btn:active {
+    transform: scale(0.95);
+}
+
+.nav-links {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: clamp(15px, 4vw, 30px);
     flex-wrap: wrap;
+    transition: all 0.3s ease;
 }
 
 .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
     color: #555;
     font-weight: 700;
-    font-size: 1.2rem;
-    padding: 10px 20px;
+    font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+    padding: clamp(10px, 2vw, 12px) clamp(18px, 3.5vw, 24px);
     border-radius: 50px;
     transition: all 0.3s ease;
     background-color: #f0f0f0;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+.nav-link:active {
+    transform: scale(0.98);
 }
 
 .nav-link:hover {
     background-color: #ff6b8b;
     color: white;
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .nav-link.active {
@@ -67,80 +127,112 @@ nav {
     color: white;
 }
 
+.nav-text {
+    display: inline;
+}
+
+/* ===== ГЛАВНЫЙ БАННЕР ===== */
 .hero {
     text-align: center;
-    margin-bottom: 50px;
-    padding: 30px;
+    margin-bottom: clamp(30px, 6vw, 50px);
+    padding: clamp(20px, 4vw, 30px);
     background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
     border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b8b, #6b5fff);
 }
 
 .hero h2 {
-    font-size: 2.5rem;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
     color: #333;
-    margin-bottom: 15px;
+    margin-bottom: clamp(10px, 3vw, 15px);
+    line-height: 1.3;
 }
 
 .highlight {
     color: #ff6b8b;
     font-weight: 900;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    display: inline-block;
 }
 
 .hero p {
-    font-size: 1.3rem;
+    font-size: clamp(1rem, 3.5vw, 1.2rem);
     color: #555;
     max-width: 800px;
     margin: 0 auto;
+    line-height: 1.5;
 }
 
-/* Стили для страницы с комплиментами */
+/* ===== КОМПЛИМЕНТЫ ===== */
 .compliments-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-    margin-bottom: 50px;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: clamp(15px, 3vw, 25px);
+    margin-bottom: clamp(30px, 6vw, 50px);
 }
 
 .compliment-card {
     background: white;
     border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: clamp(20px, 4vw, 25px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: center;
     border-top: 5px solid #ff6b8b;
+    opacity: 0;
+    transform: translateY(20px);
+    will-change: transform, opacity;
+    touch-action: manipulation;
 }
 
-.compliment-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+.compliment-card.animated {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.compliment-card:active {
+    transform: scale(0.98) translateY(0);
 }
 
 .card-icon {
-    font-size: 3rem;
-    margin-bottom: 15px;
+    font-size: clamp(2.5rem, 7vw, 3rem);
+    margin-bottom: clamp(10px, 3vw, 15px);
+    display: inline-block;
 }
 
 .compliment-card h3 {
     color: #ff6b8b;
-    margin-bottom: 10px;
-    font-size: 1.5rem;
+    margin-bottom: clamp(8px, 2vw, 10px);
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    line-height: 1.3;
 }
 
 .compliment-card p {
     color: #666;
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    line-height: 1.5;
 }
 
-/* Стили для страницы с именами */
+/* ===== ВАРИАНТЫ ИМЕНИ ===== */
 .name-list {
-    margin-bottom: 50px;
+    margin-bottom: clamp(30px, 6vw, 50px);
 }
 
 .name-category {
-    margin-bottom: 40px;
-    padding: 25px;
+    margin-bottom: clamp(25px, 5vw, 40px);
+    padding: clamp(20px, 4vw, 25px);
     background-color: #f9f9f9;
     border-radius: 20px;
     border-left: 5px solid #6b5fff;
@@ -148,8 +240,8 @@ nav {
 
 .name-category h3 {
     color: #333;
-    margin-bottom: 20px;
-    font-size: 1.8rem;
+    margin-bottom: clamp(15px, 3vw, 20px);
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -160,114 +252,305 @@ nav {
 }
 
 .name-category li {
-    padding: 12px 0;
+    padding: clamp(10px, 2vw, 12px) 0;
     border-bottom: 1px dashed #ddd;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 3vw, 1.2rem);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 8px;
 }
 
 .name-variant {
     font-weight: 700;
     color: #ff6b8b;
-    min-width: 150px;
+    min-width: 140px;
     display: inline-block;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateX(-10px);
 }
 
-/* Общие стили для обеих страниц */
+.name-variant.animated {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, color 0.3s ease;
+}
+
+/* ===== ОБЩИЕ ЭЛЕМЕНТЫ ===== */
 .final-message {
     text-align: center;
-    padding: 40px;
+    padding: clamp(25px, 5vw, 40px);
     background: linear-gradient(to right, #a1c4fd 0%, #c2e9fb 100%);
     border-radius: 20px;
-    margin-bottom: 40px;
+    margin-bottom: clamp(25px, 5vw, 40px);
 }
 
 .final-message h2 {
     color: #333;
-    margin-bottom: 25px;
-    font-size: 2.2rem;
+    margin-bottom: clamp(15px, 3vw, 25px);
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
 }
 
 .bubble {
     background: white;
-    border-radius: 50px;
-    padding: 25px 40px;
+    border-radius: clamp(30px, 5vw, 50px);
+    padding: clamp(20px, 4vw, 25px) clamp(25px, 5vw, 40px);
     display: inline-block;
     max-width: 800px;
-    margin: 0 auto 30px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin: 0 auto clamp(20px, 4vw, 30px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 .bubble p {
-    font-size: 1.8rem;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
     font-weight: 700;
     color: #333;
+    line-height: 1.4;
 }
 
 .hearts {
-    font-size: 2.5rem;
-    margin-top: 20px;
-    animation: pulse 1.5s infinite alternate;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    margin-top: 15px;
+    animation: pulse 2s infinite ease-in-out;
 }
 
 @keyframes pulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.1); }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
 }
 
 .back-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     background-color: #ff6b8b;
     color: white;
     text-decoration: none;
-    padding: 15px 35px;
+    padding: clamp(12px, 3vw, 15px) clamp(25px, 5vw, 35px);
     border-radius: 50px;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 3vw, 1.2rem);
     margin-top: 20px;
     transition: all 0.3s ease;
+    touch-action: manipulation;
+}
+
+.back-button:active {
+    transform: scale(0.98);
 }
 
 .back-button:hover {
     background-color: #6b5fff;
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
+/* ===== ПОДВАЛ ===== */
 footer {
     text-align: center;
-    padding: 25px;
+    padding: clamp(20px, 4vw, 25px);
     color: #777;
     border-top: 2px dashed #ddd;
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 3vw, 1rem);
 }
 
-/* Адаптивность */
+/* ===== КНОПКА "НАВЕРХ" ===== */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #ff6b8b;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+/* ===== МЕДИА-ЗАПРОСЫ ДЛЯ МОБИЛЬНЫХ ===== */
 @media (max-width: 768px) {
-    header h1 {
-        font-size: 2rem;
+    body {
+        padding: 12px;
     }
     
-    .hero h2 {
-        font-size: 1.8rem;
+    .container {
+        padding: clamp(12px, 3vw, 20px);
+        border-radius: 15px;
     }
     
+    /* Мобильное меню */
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    .nav-links.show {
+        display: flex;
+    }
+    
+    .nav-link {
+        justify-content: center;
+        width: 100%;
+        padding: 15px;
+    }
+    
+    body.menu-open {
+        overflow: hidden;
+    }
+    
+    /* Компактные карточки */
     .compliments-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
     
-    .bubble p {
-        font-size: 1.4rem;
+    /* Адаптивные списки */
+    .name-category li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
     }
     
     .name-variant {
-        min-width: 120px;
+        min-width: auto;
+        width: 100%;
+        margin-bottom: 5px;
     }
     
-    nav {
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
+    /* Безопасные отступы для кнопок на мобильных */
+    .back-button, .nav-link {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+    }
+    
+    .back-to-top {
+        bottom: max(20px, env(safe-area-inset-bottom));
+        right: max(20px, env(safe-area-inset-right));
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.3rem;
+    }
+    
+    .hero p {
+        font-size: 0.95rem;
+    }
+    
+    .bubble p {
+        font-size: 1.1rem;
+    }
+    
+    .compliment-card, .name-category {
+        padding: 18px;
+    }
+    
+    .card-icon {
+        font-size: 2.2rem;
+    }
+    
+    .hearts {
+        font-size: 1.8rem;
+    }
+    
+    .back-to-top {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 360px) {
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 12px 16px;
+    }
+    
+    .compliment-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .compliment-card p {
+        font-size: 0.85rem;
+    }
+    
+    .bubble {
+        padding: 15px 20px;
+    }
+}
+
+/* Для устройств в ландшафтном режиме */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 15px;
+    }
+    
+    .compliments-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Улучшение производительности на мобильных */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .compliment-card, .name-variant {
+        opacity: 1;
+        transform: none;
     }
 }
