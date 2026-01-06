@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ксюша — это вау!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-star"></i> КСЕНИЯ — ЭТО ПРОСТО ВАУ! <i class="fas fa-star"></i></h1>
+            <nav>
+                <a href="index.html" class="nav-link active"><i class="fas fa-heart"></i> Комплименты</a>
+                <a href="name-variations.html" class="nav-link"><i class="fas fa-sparkles"></i> Имя Ксюши</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero">
+                <h2>Она буквально <span class="highlight">мечта</span></h2>
+                <p>Этот сайт создан, чтобы зафиксировать в цифровом пространстве простую истину: Ксения — самая крутая! ✨</p>
+            </div>
+
+            <div class="compliments-grid">
+                <div class="compliment-card">
+                    <div class="card-icon">💫</div>
+                    <h3>Сияющая</h3>
+                    <p>Твоя улыбка освещает комнату, а присутствие делает любой день ярче.</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Умная</h3>
+                    <p>Ты поражаешь своей эрудицией, смекалкой и мудростью в решениях.</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">🌟</div>
+                    <h3>Уникальная</h3>
+                    <p>Такой, как ты, больше нет во всей Вселенной. Ты — один на миллиард.</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">💖</div>
+                    <h3>Добрая</h3>
+                    <p>Твоё сердце — это источник тепла и поддержки для окружающих.</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Творческая</h3>
+                    <p>Ты превращаешь обыденное в искусство простыми своими действиями.</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Энергичная</h3>
+                    <p>Рядом с тобой хочется горы свернуть и покорять новые горизонты!</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">😄</div>
+                    <h3>Забавная</h3>
+                    <p>Твоё чувство юмора — это суперсила, которая лечит плохое настроение.</p>
+                </div>
+                <div class="compliment-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Надёжная</h3>
+                    <p>На тебя можно положиться в любой ситуации. Ты — опора.</p>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <h2><i class="fas fa-quote-left"></i> Коротко и ясно: <i class="fas fa-quote-right"></i></h2>
+                <div class="bubble">
+                    <p>КСЕНИЯ — ЭТО ЧИСТЫЙ ВОСТОРГ, ВОПЛОЩЕНИЕ КРУТОСТИ И ПРОСТО МЕЧТА, КОТОРАЯ СТАЛА РЕАЛЬНОСТЬЮ! 💫</p>
+                </div>
+                <div class="hearts">
+                    <span>❤️</span><span>💖</span><span>💕</span><span>💗</span><span>💓</span><span>💝</span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Сайт создан с бесконечным восхищением. Ксюша, ты лучшая! © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Легкая анимация для карточек при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.compliment-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+            });
+
+            setTimeout(() => {
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 300);
+        });
+    </script>
+</body>
+</html>

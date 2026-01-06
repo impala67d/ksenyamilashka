@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все имена Ксюши</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-magic"></i> ВСЕ ВАРИАНТЫ ИМЕНИ КСЕНИИ <i class="fas fa-magic"></i></h1>
+            <nav>
+                <a href="index.html" class="nav-link"><i class="fas fa-heart"></i> Комплименты</a>
+                <a href="name-variations.html" class="nav-link active"><i class="fas fa-sparkles"></i> Имя Ксюши</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero">
+                <h2>Одно имя — миллион оттенков <span class="highlight">красоты</span></h2>
+                <p>Каждое из этих имен звучит как маленькое признание в уникальности той, к кому обращено. ✨</p>
+            </div>
+
+            <div class="name-list">
+                <div class="name-category">
+                    <h3><i class="fas fa-crown"></i> Официальные и полные</h3>
+                    <ul>
+                        <li><span class="name-variant">Ксения</span> — классическое, сильное, прекрасное</li>
+                        <li><span class="name-variant">Ксенья</span> — с мягким оттенком, тёплое</li>
+                        <li><span class="name-variant">Оксана</span> — украинский вариант, солнечный и яркий</li>
+                        <li><span class="name-variant">Аксинья</span> — старинное, поэтичное, с характером</li>
+                    </ul>
+                </div>
+
+                <div class="name-category">
+                    <h3><i class="fas fa-heart"></i> Ласковые и домашние</h3>
+                    <ul>
+                        <li><span class="name-variant">Ксюша</span> — самое тёплое и душевное</li>
+                        <li><span class="name-variant">Ксюшенька</span> — нежное, как объятие</li>
+                        <li><span class="name-variant">Ксюшечка</span> — милое и светлое</li>
+                        <li><span class="name-variant">Ксю</span> — короткое и стильное</li>
+                        <li><span class="name-variant">Ксюня</span> — игривое и ласковое</li>
+                        <li><span class="name-variant">Ксюнчик</span> — смешное и любимое</li>
+                    </ul>
+                </div>
+
+                <div class="name-category">
+                    <h3><i class="fas fa-rocket"></i> Креативные и уникальные</h3>
+                    <ul>
+                        <li><span class="name-variant">Ксю-драйв</span> — для самой энергичной</li>
+                        <li><span class="name-variant">Ксю-стар</span> — сияющая, как звезда</li>
+                        <li><span class="name-variant">Ксения-мечта</span> — потому что это правда</li>
+                        <li><span class="name-variant">Мисс Ксения</span> — с налётом элегантности</li>
+                        <li><span class="name-variant">К.Г. (Крутая Гёрл)</span> — секретный шифр</li>
+                        <li><span class="name-variant">Ксения Великолепная</span> — исторически обоснованно</li>
+                    </ul>
+                </div>
+
+                <div class="name-category">
+                    <h3><i class="fas fa-globe"></i> На разных языках</h3>
+                    <ul>
+                        <li><span class="name-variant">Xenia</span> — английская элегантность</li>
+                        <li><span class="name-variant">Ksenia</span> — международный стандарт</li>
+                        <li><span class="name-variant">Ksenija</span> — балканский шарм</li>
+                        <li><span class="name-variant">Xéna</span> — французский акцент</li>
+                        <li><span class="name-variant">Ksenya</span> — просто и красиво</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <h2><i class="fas fa-quote-left"></i> Главный вывод: <i class="fas fa-quote-right"></i></h2>
+                <div class="bubble">
+                    <p>Неважно, какое имя использовать — суть остаётся неизменной: это имя самой крутой девушки на свете! 🌍✨</p>
+                </div>
+                <a href="index.html" class="back-button">Вернуться к комплиментам <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Любое произношение этого имени звучит как комплимент. © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Легкая анимация для вариантов имени
+        document.addEventListener('DOMContentLoaded', function() {
+            const names = document.querySelectorAll('.name-variant');
+            names.forEach((name, index) => {
+                name.style.opacity = '0';
+                setTimeout(() => {
+                    name.style.transition = 'opacity 0.8s ease, color 0.3s ease';
+                    name.style.opacity = '1';
+                }, 300 + index * 50);
+            });
+
+            // Смена цвета при наведении на варианты имени
+            names.forEach(name => {
+                name.addEventListener('mouseenter', function() {
+                    const colors = ['#ff6b8b', '#6b5fff', '#2ecc71', '#f1c40f', '#9b59b6'];
+                    this.style.color = colors[Math.floor(Math.random() * colors.length)];
+                });
+                name.addEventListener('mouseleave', function() {
+                    this.style.color = '#ff6b8b';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
